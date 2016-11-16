@@ -1,3 +1,4 @@
-# The big picture
+# Welcome to the Scirocco-Server wiki!
 
-[DDS the bigpicture diagram](https://drive.google.com/file/d/0ByG99AaqZZZMa3hSeFYtUG9YMnc/view?usp=sharing)
+This project is a distribution data service. It can  "near real-time" 
+
