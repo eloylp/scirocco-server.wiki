@@ -1,7 +1,7 @@
 
 ## Scirocco custom HTTP headers
 
-This headers are the metadata of the message and HTTP body will be the message payload.
+This headers are the metadata of the message and HTTP body will be the message payload. Very Obvious and respectful.
 
  * Scirocco-Node-Source         
     * Identifies what node make the request. Setted and fixed on client instantiation.
@@ -52,7 +52,12 @@ This headers are the metadata of the message and HTTP body will be the message p
         * 200 The message was ushed succesfully. It will return the pushed message as stored with updated metadata by server.
         * 400 If some of the validation rules fails. It will show you what fields are wrong.
         * 413 If the payload exceeds the maximum payload setting.
-    * **PATCH** Confirming messages in global data space.
+
+ *  **/messageQueue/:message_id/ack**
+     *  **PATCH**  Confirming messages in global data space.
+         * You only can confirm a message that is in 'processing' state.
+         * 200 if operation succeed.
+         * 404 If that message cannot be found. It could be in different state than 'processing'.
 
 
 
