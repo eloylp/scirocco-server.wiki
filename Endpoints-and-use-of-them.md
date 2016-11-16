@@ -32,7 +32,7 @@ Some headers are always needed.
  * Authorization - The master token of the server.
  * Scirocco-Node-Source - Your hexadecimal node id (in future will be mongo Object id.)
 
-## /messageQueue
+## Endpoints
 
 
 
