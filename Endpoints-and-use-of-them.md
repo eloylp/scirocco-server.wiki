@@ -2,6 +2,7 @@
 ## Scirocco custom HTTP headers
 
 This headers are the metadata of the message and HTTP body will be the message payload. Very Obvious and respectful.
+The majority of the scirocco headers represent the metadata that is stored in mongo around the message payload.
 
  * Scirocco-Node-Source         
     * Identifies what node make the request. Setted and fixed on client instantiation.
@@ -38,7 +39,7 @@ This headers are the metadata of the message and HTTP body will be the message p
 
  *  **/messageQueue**
     * **GET** Retrieving messages from global dataspace.
-        * 200 The operation will retrieve a message emited to your node. FIFO 
+        * 200 The operation will retrieve a message emited to your node in FIFO fashion, also it will be marked as 'processing' and processing time will be updated.
         * 201 The server has no messages pending.
         * If two consumers owns the same node source id , they will fall in race condition consuming messages.
         * If you have pushed a binary file, it will be stored as binary but you will get a base64 representation getting it.
@@ -58,6 +59,11 @@ This headers are the metadata of the message and HTTP body will be the message p
          * You only can confirm a message that is in 'processing' state.
          * 200 if operation succeed.
          * 404 If that message cannot be found. It could be in different state than 'processing'.
+ * **/messages**
+     * **GET**
+         * Will return messages to/from this node ordered by creation time. Its limited by a config param.
+         * You can limit the results adding a querystring parameter 'limit'.For example, /messages?limit=10 .
+         * 204 if no message present to/from this node.
 
 
 
