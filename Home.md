@@ -16,5 +16,5 @@ We will make them work together.
  * IoT communications
  * Simplicity
  * Web technologies, most of them are defacto development standards.
- * HTTP as transport envelope.
+ * HTTP as transport envelope. Survive in deep packet inspections.
  * Client - server achitecture, dont worry about typical network barriers like NAT.
