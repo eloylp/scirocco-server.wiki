@@ -34,5 +34,9 @@ Some headers are always needed.
 
 ## Endpoints
 
+ *  **/messageQueue**
+    * **GET**
+        * adasd
+
 
 
