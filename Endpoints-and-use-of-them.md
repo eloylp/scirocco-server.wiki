@@ -37,16 +37,22 @@ This headers are the metadata of the message and HTTP body will be the message p
 ## Endpoints
 
  *  **/messageQueue**
-    * **GET**
+    * **GET** Retrieving messages from global dataspace.
         * 200 The operation will retrieve a message emited to your node. FIFO 
         * 201 The server has no messages pending.
         * If two consumers owns the same node source id , they will fall in race condition consuming messages.
-    * **POST** submiting messages to global data space.
+        * If you have pushed a binary file, it will be stored as binary but you will get a base64 representation getting it.
+    * **POST** Submiting messages to global data space.
         * You can post messages in 'pending' and 'scheduled' state.
-        * You need to specify a 
+        * You need to specify a destination node id.
         * If you push a message in schedule state it is mandatory that you specify the schedule time.
         * Schedule time must be in UTC.
         * Schedule time must be in future.
+        * Optionally you can specify the payload-type header. If not setted, Content-Type header value will be copied. This header is destinated to tell the consumer how to handle the message payload.50 chars max.
+        * 200 The message was ushed succesfully. It will return the pushed message as stored with updated metadata by server.
+        * 400 If some of the validation rules fails. It will show you what fields are wrong.
+        * 413 If the payload exceeds the maximum payload setting.
+    * **PATCH** Confirming messages in global data space.
 
 
 
