@@ -33,6 +33,7 @@ The majority of the scirocco headers represent the metadata that is stored in mo
 **Some headers are always needed.**
 
  * Authorization - The master token of the server.
+ * Content-Type
  * Scirocco-Node-Source - Your hexadecimal node id (in future will be mongo Object id.)
 
 ## Endpoints
