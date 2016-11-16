@@ -1,7 +1,8 @@
 
 ## Scirocco custom HTTP headers
 
- * Scirocco-Node-Source         - Identifies what node make the request. Setted and fixed on client instantiation.
+ * Scirocco-Node-Source         
+   **Identifies what node make the request. Setted and fixed on client instantiation.
  * Scirocco-Node-Destination    - The node who will receive this message.
  * Scirocco-Id                  - The id of the actual message.
  * Scirocco-Tries               - Incremental integer on each pull operation.
