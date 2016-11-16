@@ -45,11 +45,12 @@ The majority of the scirocco headers represent the metadata that is stored in mo
         * If two consumers owns the same node source id , they will fall in race condition consuming messages.
         * If you have pushed a binary file, it will be stored as binary but you will get a base64 representation getting it.
     * **POST** Submiting messages to global data space.
+        * Message payload must be pushed in request body.
         * You can post messages in 'pending' and 'scheduled' state.
         * You need to specify a destination node id.
         * If you push a message in schedule state it is mandatory that you specify the schedule time.
-        * Schedule time must be in UTC.
-        * Schedule time must be in future.
+            * Schedule time must be in UTC.
+            * Schedule time must be in future.
         * Optionally you can specify the payload-type header. If not setted, Content-Type header value will be copied. This header is destinated to tell the consumer how to handle the message payload.50 chars max.
         * 200 The message was ushed succesfully. It will return the pushed message as stored with updated metadata by server.
         * 400 If some of the validation rules fails. It will show you what fields are wrong.
@@ -82,9 +83,9 @@ The majority of the scirocco headers represent the metadata that is stored in mo
          * 404 means that this message cannot be found to delete.
          * This operation cannot be undone.
      * **PATCH**
-         * Will update the payload of a message previoualy pushed in the global data space.
+         * Will update the payload of a message previoualy pushed in the global data space setting the new payload in body of the request.
          * Only messages that are in pending or scheduled state can be updated.
-         * 200 is a succesfull opeartion
+         * 200 is a succesful operation
          * 404 means that this message not exists.
 
 
