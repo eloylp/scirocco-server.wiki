@@ -64,6 +64,28 @@ The majority of the scirocco headers represent the metadata that is stored in mo
          * Will return messages to/from this node ordered by creation time. Its limited by a config param.
          * You can limit the results adding a querystring parameter 'limit'.For example, /messages?limit=10 .
          * 204 if no message present to/from this node.
+     * **DELETE**
+         * Will remove all message from / to this node. Its a hard reset of the actual node.
+         * 200 if succesfull.
+         * This operation cannot be undone
+ * **/messages/:message_id**
+     * **GET**
+         * Will retrieve a message of the global data space without modifying it.
+         * Only can inspect message that are come to / belong to this node.
+         * 200 means a sucessful operation, retrieving the message.
+         * 404 means that message id was not found.
+     * **DELETE**
+         * Will remove a message from the system.
+         * Only will delete a message that are come / belong to this node.
+         * 200 is a succeful operation
+         * 404 means that this message cannot be found to delete.
+         * This operation cannot be undone.
+     * **PATCH**
+         * Will update the payload of a message previoualy pushed in the global data space.
+         * Only messages that are in pending or scheduled state can be updated.
+         * 200 is a succesfull opeartion
+         * 404 means that this message not exists.
+
 
 
 
