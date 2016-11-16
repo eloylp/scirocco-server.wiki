@@ -1,6 +1,8 @@
 
 ## Scirocco custom HTTP headers
 
+This headers are the metadata of the message and HTTP body will be the message payload.
+
  * Scirocco-Node-Source         
     * Identifies what node make the request. Setted and fixed on client instantiation.
  * Scirocco-Node-Destination    
@@ -27,7 +29,7 @@
     * Stablished by consumer, a message could be returned to queue.
 
 
-Some headers are always needed.
+**Some headers are always needed.**
 
  * Authorization - The master token of the server.
  * Scirocco-Node-Source - Your hexadecimal node id (in future will be mongo Object id.)
@@ -36,7 +38,15 @@ Some headers are always needed.
 
  *  **/messageQueue**
     * **GET**
-        * adasd
+        * 200 The operation will retrieve a message emited to your node. FIFO 
+        * 201 The server has no messages pending.
+        * If two consumers owns the same node source id , they will fall in race condition consuming messages.
+    * **POST** submiting messages to global data space.
+        * You can post messages in 'pending' and 'scheduled' state.
+        * You need to specify a 
+        * If you push a message in schedule state it is mandatory that you specify the schedule time.
+        * Schedule time must be in UTC.
+        * Schedule time must be in future.
 
 
 
