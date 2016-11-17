@@ -1,91 +1,112 @@
 
 ## Scirocco custom HTTP headers
 
-This headers are the metadata of the message and HTTP body will be the message payload. Very Obvious and respectful.
-The majority of the scirocco headers represent the metadata that is stored in mongo around the message payload.
+This headers are the metadata of the message and request body is the message payload. Very obvious and respectful.
+Major of scirocco headers represent the metadata that is stored in MongoDB around the message payload.
+
+#### Headers that can be (in some circunstances) modified by user
 
  * Scirocco-Node-Source         
-    * Identifies what node make the request. Setted and fixed on client instantiation.
+    * Identifies what node make the request.
  * Scirocco-Node-Destination    
     * The node who will receive this message.
+ * Scirocco-Status              
+    * Status of the message, options are 'scheduled', 'pending', 'processing', 'processed'
+ * Scirocco-Topic               
+    * For the future persistent multicast publish and subscribe model .
+ * Scirocco-Scheduled-Time
+    * The date that message will be available to consumers.
+ * Scirocco-Error-Time
+    * Stablished by consumer, a message could be returned to queue.
+    
+#### Headers that are only setted by the server
+
  * Scirocco-Id                  
     * The id of the actual message.
  * Scirocco-Tries               
     * Incremental integer on each pull operation.
- * Scirocco-Topic               
-    * For the future persistent multicast publish and subscribe model .
- * Scirocco-Status              
-    * Status of the message, options are 'scheduled', 'pending', 'processing', 'processed'
  * Scirocco-Update-Time
     * The last update date in message.
  * Scirocco-Created-Time
-    * Message creation time.
- * Scirocco-Scheduled-Time
-    * The date that message will be available to consumers.
+    * Message creation time. 
  * Scirocco-Processing-Time
     * The date that message has been pulled.
  * Scirocco-Processed-Time
     * The date that message was confirmed
- * Scirocco-Error-Time
-    * Stablished by consumer, a message could be returned to queue.
 
 
 **Some headers are always needed.**
 
  * Authorization - The master token of the server.
- * Content-Type
+ * Content-Type  - We always have to set the content-Type header.
  * Scirocco-Node-Source - Your hexadecimal node id (in future will be mongo Object id.)
 
 ## Endpoints
 
- *  **/messageQueue**
-    * **GET** Retrieving messages from global dataspace.
-        * 200 The operation will retrieve a message emited to your node in FIFO fashion, also it will be marked as 'processing' and processing time will be updated.
-        * 201 The server has no messages pending.
-        * If two consumers owns the same node source id , they will fall in race condition consuming messages.
-        * If you have pushed a binary file, it will be stored as binary but you will get a base64 representation getting it.
-    * **POST** Submiting messages to global data space.
+ * **/messageQueue**
+    * **GET** - Retrieving messages from global dataspace.
+    
+        * If two consumers owns the same Scirocco-Node-Source , they will fall in race condition consuming messages.
+        * If you have pushed a binary file, it will be stored as binary but you will get a base64 representation pulling it.
+        * 200 The operation will retrieve a message emited to your node in FIFO fashion.
+            * Metadata updated
+                * **Scirocco-Status** will be marked as 'processing'. 
+                * **Scirocco-Processing-Time** will be updated with current time.
+                * **Scirocco-Tries** will increment its value by one.
+        * 204 The server has no messages pending.
+        
+    * **POST** - Submitting messages to global data space.
         * Message payload must be pushed in request body.
-        * You can post messages in 'pending' and 'scheduled' state.
-        * You need to specify a destination node id.
-        * If you push a message in schedule state it is mandatory that you specify the schedule time.
+        * You need to specify a destination node id, makin use of **Scirocco-Node-Destination** header.
+        * You can post messages in 'pending' and 'scheduled' state. By default pending its assumed.
+        * If you push a message in schedule state it is mandatory that you specify the **Scirocco-Scheduled-Time** header.
             * Schedule time must be in UTC.
             * Schedule time must be in future.
         * Optionally you can specify the payload-type header. If not setted, Content-Type header value will be copied. This header is destinated to tell the consumer how to handle the message payload.50 chars max.
-        * 200 The message was ushed succesfully. It will return the pushed message as stored with updated metadata by server.
+        * 201 The message was pushed. It will return the pushed message as was stored with updated metadata by server.
         * 400 If some of the validation rules fails. It will show you what fields are wrong.
         * 413 If the payload exceeds the maximum payload setting.
 
- *  **/messageQueue/:message_id/ack**
-     *  **PATCH**  Confirming messages in global data space.
+ * **/messageQueue/:message_id/ack**
+ 
+     *  **PATCH** - Confirming messages in global data space.
          * You only can confirm a message that is in 'processing' state.
-         * 200 if operation succeed.
+         * 200 operation succeed. Will return the message with its new info.
          * 404 If that message cannot be found. It could be in different state than 'processing'.
+ 
  * **/messages**
-     * **GET**
+ 
+     * **GET** - Review messages in read only.
          * Will return messages to/from this node ordered by creation time. Its limited by a config param.
-         * You can limit the results adding a querystring parameter 'limit'.For example, /messages?limit=10 .
+         * You can limit the results adding a query string parameter 'limit'.For example, /messages?limit=10 .
          * 204 if no message present to/from this node.
-     * **DELETE**
+         
+     * **DELETE** - Permanent remove of all messages.
          * Will remove all message from / to this node. Its a hard reset of the actual node.
-         * 200 if succesfull.
-         * This operation cannot be undone
+         * This operation cannot be undone.
+         * 200 if succeeded. Will return the number of deleted elements.
+
+         
  * **/messages/:message_id**
-     * **GET**
+ 
+     * **GET** - Review a message in read only.
          * Will retrieve a message of the global data space without modifying it.
          * Only can inspect message that are come to / belong to this node.
-         * 200 means a sucessful operation, retrieving the message.
+         * 200 means a successful operation, retrieving the message.
          * 404 means that message id was not found.
-     * **DELETE**
+         
+     * **DELETE** - Deleting one message.
          * Will remove a message from the system.
          * Only will delete a message that are come / belong to this node.
-         * 200 is a succeful operation
-         * 404 means that this message cannot be found to delete.
+         * 200 is a successful operation.
+         * 404 means that this message cannot be found.
          * This operation cannot be undone.
-     * **PATCH**
-         * Will update the payload of a message previoualy pushed in the global data space setting the new payload in body of the request.
+         
+     * **PATCH** - Replacing the payload.
+         * Will update the payload of a message previously pushed in the global data space.
+         * New payload must be in body of the request.
          * Only messages that are in pending or scheduled state can be updated.
-         * 200 is a succesful operation
+         * 200 is a successful operation, returning the message with the new data.
          * 404 means that this message not exists.
 
 
