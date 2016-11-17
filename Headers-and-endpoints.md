@@ -61,7 +61,7 @@ Major of scirocco headers represent the metadata that is stored in MongoDB aroun
         
     * **POST** - Submitting messages to global data space.
         * Message payload must be pushed in request body.
-        * You need to specify a destination node id, makin use of **Scirocco-Node-Destination** header.
+        * You need to specify a destination, making use of **Scirocco-Node-Destination** header.
         * You can post messages in 'pending' and 'scheduled' state. By default pending its assumed.
         * If you push a message in schedule state it is mandatory that you specify the **Scirocco-Scheduled-Time** header.
             * Schedule time must be in UTC.
@@ -76,6 +76,8 @@ Major of scirocco headers represent the metadata that is stored in MongoDB aroun
      *  **PATCH** - Confirming messages in global data space.
          * You only can confirm a message that is in 'processing' state.
          * 200 operation succeed. Will return the message with its new info.
+             * Metadata updated
+             * **Scirocco-Status** will be marked as 'processed'. 
          * 404 If that message cannot be found. It could be in different state than 'processing'.
  
  * **/messages**
