@@ -38,7 +38,7 @@ Major of scirocco headers represent the metadata that is stored in MongoDB aroun
 **Some headers are always needed.**
 
  * Authorization - The master token of the server.
- * Content-Type  - We always have to set the content-Type header.
+ * Content-Type  - We always have to set the Content-Type header.
  * Scirocco-Node-Source - Your hexadecimal node id (in future will be mongo Object id.)
 
 ## Endpoints
