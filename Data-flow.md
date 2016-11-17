@@ -1,7 +1,7 @@
 In the following we will review the lifecycle of a message from its point of view, as well as what ways or decisions can achieve.
 Along this steps, metadata of messages will be updated as described in [Headers and endpoints section](Headers-and-endpoints) .
 
-1. A message is pushed to the global data space.
+1. A message is pushed to global data space.
     * The message is on 'pending' or 'scheduled' state.
     * It can be reviewed (read only) by sender / receiver.
     * It can only be updated by sender.
