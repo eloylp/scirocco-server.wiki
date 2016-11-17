@@ -1,4 +1,4 @@
-The model message uses traditional HTTP messages. There are headers and a request body. Its completely
+The message model uses traditional HTTP messages. There are headers and a request body. Its completely
 analogous to the HTTP protocol. 
 
 You can see the scirocco custom headers [here](Headers-and-endpoints).
