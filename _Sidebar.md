@@ -2,7 +2,8 @@
  * [Headers and endpoints](Headers-and-endpoints)
  * [Message model](Message-model)
  * [Data flow](Data-flow)
- * [Web UI and Cli](Webui-cliui)
+ * [Web UI](Webui)
+ * [CLI](Cli)
  * [Backend Processes](Backend-processes)
  * [Configuration file](Configuration-file)
  
