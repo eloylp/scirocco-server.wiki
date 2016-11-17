@@ -14,6 +14,7 @@ We will make them work together.
 
  * Inter service communications
  * IoT communications
+ * Monitoring
  * Simplicity
  * Web technologies, most of them are defacto development standards.
  * HTTP as transport envelope. Survive in deep packet inspections.
