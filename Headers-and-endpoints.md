@@ -77,7 +77,7 @@ Major of scirocco headers represent the metadata that is stored in MongoDB aroun
          * You only can confirm a message that is in 'processing' state.
          * 200 operation succeed. Will return the message with its new info.
              * Metadata updated
-             * **Scirocco-Status** will be marked as 'processed'. 
+                 * **Scirocco-Status** will be marked as 'processed'. 
          * 404 If that message cannot be found. It could be in different state than 'processing'.
  
  * **/messages**
