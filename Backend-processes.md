@@ -5,5 +5,8 @@ The design of this daemon must be modular so adding , activating or deactivating
 be nice if we develop a cli and/or web client.
 This is the list of processes that this daemon will support.
 
-* Garbage collector 
+* Garbage collector
+    * Move processed messages to history data space.
+    * Move orphaned in processing messages to history data space.
+        * This action could be done when a message is in processing state for a long time. (ttl ?)
 * Notifications based on behaviours.
