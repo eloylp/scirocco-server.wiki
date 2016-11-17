@@ -24,7 +24,7 @@ Along this steps, metadata of messages will be updated as described in [Headers 
           * In development.
           * It could moves old messages in processing state that werent confirmed by consumers.
           
-[This](https://drive.google.com/file/d/0ByG99AaqZZZMeHFDQ2dSZi1OVWM/view) flow diagram try to explain this flow.
+[This](https://drive.google.com/file/d/0ByG99AaqZZZMeHFDQ2dSZi1OVWM/view) diagram try to explain this flow.
     
 
 
