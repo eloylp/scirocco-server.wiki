@@ -89,6 +89,8 @@ Major of scirocco headers represent the metadata that is stored in MongoDB aroun
          * 204 if no message present to/from this node.
          
      * **DELETE** - Permanent remove of all messages.
+         * You only can remove messages that you have sended.
+         * You only can remove messages that are in 'scheduled' or 'pending' state.
          * Will remove all message from / to this node. Its a hard reset of the actual node.
          * This operation cannot be undone.
          * 200 if succeeded. Will return the number of deleted elements.
@@ -104,6 +106,8 @@ Major of scirocco headers represent the metadata that is stored in MongoDB aroun
          
      * **DELETE** - Deleting one message.
          * Will remove a message from the system.
+         * You only can remove messages that you have sended.
+         * You only can remove messages that are in 'scheduled' or 'pending' state.
          * Only will delete a message that are come / belong to this node.
          * 200 is a successful operation.
          * 404 means that this message cannot be found.
