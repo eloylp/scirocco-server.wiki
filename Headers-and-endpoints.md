@@ -18,6 +18,10 @@ Major of scirocco headers represent the metadata that is stored in MongoDB aroun
     * The date that message will be available to consumers.
  * Scirocco-Error-Time
     * Stablished by consumer, a message could be returned to queue.
+ * Scirocco-Payload-Type
+     * This header its for free use by the user, he/she/it must tell the later consumer how to handle the received data.
+         * Its limited to 50 characters.
+         * If you omit this header it will be copied from Content-Type header. 
     
 #### Headers that are only setted by the server
 
@@ -62,7 +66,7 @@ Major of scirocco headers represent the metadata that is stored in MongoDB aroun
         * If you push a message in schedule state it is mandatory that you specify the **Scirocco-Scheduled-Time** header.
             * Schedule time must be in UTC.
             * Schedule time must be in future.
-        * Optionally you can specify the payload-type header. If not setted, Content-Type header value will be copied. This header is destinated to tell the consumer how to handle the message payload.50 chars max.
+        * Optionally you can specify the **Scirocco-Payload-Type** (see above explanation about this header).
         * 201 The message was pushed. It will return the pushed message as was stored with updated metadata by server.
         * 400 If some of the validation rules fails. It will show you what fields are wrong.
         * 413 If the payload exceeds the maximum payload setting.
