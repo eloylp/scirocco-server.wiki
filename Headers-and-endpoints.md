@@ -95,11 +95,15 @@ Major of scirocco headers represent the metadata that is stored in MongoDB aroun
          * This operation cannot be undone.
          * 200 if succeeded. Will return the number of deleted elements.
 
+ * **/globalDataSpace**
+ 
+     * **DELETE** - Removes all messages in global data space.
+         * 200 will return the number of deleted messages.
          
  * **/messages/:message_id**
  
      * **GET** - Review a message in read only.
-         * Will retrieve a message of the global data space without modifying it.
+         * Will retrieve a message from global data space without modifying it.
          * Only can inspect message that are come to / belong to this node.
          * 200 means a successful operation, retrieving the message.
          * 404 means that message id was not found.
@@ -109,7 +113,7 @@ Major of scirocco headers represent the metadata that is stored in MongoDB aroun
          * You only can remove messages that you have sended.
          * You only can remove messages that are in 'scheduled' or 'pending' state.
          * Only will delete a message that are come / belong to this node.
-         * 200 is a successful operation.
+         * 200 is a successful operation. Returning the number of deleted elements.
          * 404 means that this message cannot be found.
          * This operation cannot be undone.
          
